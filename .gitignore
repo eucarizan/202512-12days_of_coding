@@ -1,5 +1,5 @@
 *.class
-*.java
+#*.java
 
 get-path.txt
 .DS_Store
