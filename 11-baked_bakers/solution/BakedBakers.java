@@ -71,10 +71,13 @@ public class BakedBakers {
             remainingDeps[i] = dependencies[i].size();
         }
 
-        // Priority queue for ready tasks (by critical path, descending)
-        PriorityQueue<Integer> readyTasks = new PriorityQueue<>(
-            (a, b) -> criticalPath[b] - criticalPath[a]
-        );
+        // Priority queue for ready tasks (by critical path descending, then task ID ascending)
+        PriorityQueue<Integer> readyTasks = new PriorityQueue<>((a, b) -> {
+            if (criticalPath[b] != criticalPath[a]) {
+                return criticalPath[b] - criticalPath[a];
+            }
+            return a - b;  // tie-breaker: lower task ID first
+        });
 
         // Priority queue for worker finish events (time, taskId)
         PriorityQueue<int[]> workerEvents = new PriorityQueue<>(
